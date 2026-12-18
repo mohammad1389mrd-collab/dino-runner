@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#10101b">
+  <meta name="description" content="صفحه رسمی معرفی و دانلود بازی">
+  <title>دانلود بازی دینو رانر</title>
+  <style>
+    :root {
+      --bg:#10101b; --panel:rgba(20,19,34,.82); --line:rgba(255,255,255,.15);
+      --text:#fff; --muted:#d0cbdc; --pink:#ff78b7; --violet:#a88bff; --cyan:#7be8ed;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;min-height:100vh;color:var(--text);font-family:Tahoma,Arial,sans-serif;background:var(--bg);overflow-x:hidden}
+    body:before{
+      content:"";position:fixed;inset:-18px;z-index:-2;
+      background:url("assets/site-background.webp") center 42%/cover no-repeat;
+      filter:blur(3px) brightness(.42);transform:scale(1.035)
+    }
+    body:after{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(135deg,rgba(13,12,25,.68),rgba(17,14,32,.78))}
+    a{color:inherit}
+    .wrap{width:min(1080px,92%);margin:auto}
+    .topbar{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:22px 0}
+    .brand{display:flex;align-items:center;gap:11px;font-weight:900;letter-spacing:.5px}
+    .brand-mark{width:43px;height:43px;border-radius:14px;display:grid;place-items:center;color:#24152c;background:linear-gradient(135deg,var(--pink),var(--violet));box-shadow:0 8px 28px #ff78b744;font-size:21px}
+    .top-label{border:1px solid var(--line);background:#ffffff12;padding:9px 14px;border-radius:99px;color:#eee7fa;font-size:12px}
+    .hero{display:grid;grid-template-columns:1fr .95fr;align-items:center;gap:34px;padding:34px 0 58px}
+    .cover-frame{border:1px solid #ffffff30;border-radius:28px;overflow:hidden;box-shadow:0 24px 70px #0008;transform:rotate(-1deg);background:#201c2b}
+    .cover-frame img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover}
+    .eyebrow{color:var(--pink);font-weight:bold;font-size:12px;letter-spacing:1.5px;margin-bottom:12px}
+    h1{font-size:clamp(32px,5vw,54px);line-height:1.45;margin:0 0 13px}
+    .intro{color:var(--muted);font-size:15px;line-height:2.1;margin:0;max-width:530px}
+    .pills{display:flex;flex-wrap:wrap;gap:9px;margin:22px 0}
+    .pills span{padding:9px 13px;border-radius:12px;border:1px solid var(--line);background:#ffffff12;font-size:12px;color:#f1eafa}
+    .jump{display:inline-flex;text-decoration:none;padding:13px 20px;border-radius:14px;font-weight:bold;color:#25152d;background:linear-gradient(100deg,var(--pink),#ffc1d9);box-shadow:0 10px 28px #ff78b733}
+    section{margin:22px auto 55px}
+    .section-head{text-align:center;margin-bottom:22px}
+    .section-head h2{font-size:clamp(23px,3vw,31px);margin:0 0 9px}
+    .section-head p{margin:0;color:var(--muted);font-size:13px;line-height:1.9}
+    .download-card{position:relative;overflow:hidden;border:1px solid #ffffff38;border-radius:26px;min-height:300px;box-shadow:0 22px 65px #0008;background:#211b2c}
+    .download-card>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 42%}
+    .download-shade{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:26px;background:linear-gradient(0deg,rgba(14,11,23,.82),rgba(14,11,23,.18))}
+    .download-shade h2{font-size:clamp(25px,4vw,38px);margin:0 0 10px;text-shadow:0 2px 12px #000}
+    .download-shade p{color:#fff;margin:0 0 22px;line-height:1.9;font-size:13px;text-shadow:0 2px 8px #000}
+    .download{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-width:220px;padding:16px 25px;border-radius:15px;text-decoration:none;font-size:16px;font-weight:900;color:#201326;background:linear-gradient(100deg,#ff8cbe,#ffc8df);box-shadow:0 12px 35px #ff78b755;transition:.2s}
+    .download:hover{transform:translateY(-3px);box-shadow:0 17px 42px #ff78b777}
+    .download.disabled{opacity:.7}
+    .note{font-size:11px;color:#f2eaf5;margin-top:12px;min-height:18px}
+    .gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+    .gallery figure{margin:0;border:1px solid var(--line);border-radius:20px;overflow:hidden;background:#171525;box-shadow:0 14px 35px #0005}
+    .gallery img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;transition:transform .35s}
+    .gallery figure:hover img{transform:scale(1.035)}
+    .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
+    .step{border:1px solid var(--line);background:#171525c9;border-radius:16px;padding:17px;text-align:center}
+    .step b{display:block;color:#ffd0e3;margin-bottom:7px;font-size:13px}
+    .step small{color:var(--muted);line-height:1.9;font-size:11px}
+    footer{text-align:center;color:#d0cbdc;font-size:11px;padding:5px 0 28px}
+    @media(max-width:720px){
+      .hero{grid-template-columns:1fr;gap:24px;padding-top:12px}
+      .cover-frame{max-width:520px;margin:auto;transform:none}
+      .hero-copy{text-align:center}.intro{margin:auto}
+      .pills{justify-content:center}
+      .gallery{gap:10px}.download-card{min-height:260px}
+      .steps{grid-template-columns:1fr}.topbar{padding:16px 0}
+    }
+    @media(max-width:420px){.top-label{font-size:10px;padding:8px 10px}.gallery{grid-template-columns:1fr}.download{width:min(100%,260px)}}
+  </style>
+</head>
+<body>
+  <header class="topbar wrap">
+    <div class="brand"><div class="brand-mark">▶</div><span id="brandName">دینو رانر</span></div>
+    <div class="top-label">صفحه رسمی معرفی و دانلود بازی</div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero" aria-labelledby="gameTitle">
+      <div class="hero-copy">
+        <div class="eyebrow">READY TO PLAY?</div>
+        <h1 id="gameTitle">دینو رانر</h1>
+        <p class="intro" id="gameDescription">به صفحه بازی خوش آمدید! تصاویر بازی را ببینید و آخرین نسخه را از بخش دانلود دریافت کنید.</p>
+        <div class="pills">
+          <span>نسخه <b id="version">1.0.0</b></span>
+          <span>فرمت فایل: HTML</span>
+          <span>قابل اجرا با مرورگر</span>
+        </div>
+        <a class="jump" href="#download">رفتن به بخش دانلود ↓</a>
+      </div>
+      <div class="cover-frame"><img src="assets/game-cover.webp" alt="کاور بازی"></div>
+    </section>
+
+    <section id="download">
+      <div class="section-head">
+        <h2>دانلود بازی</h2>
+        <p>برای دریافت فایل بازی، دکمه زیر را انتخاب کنید.</p>
+      </div>
+      <div class="download-card">
+        <img src="assets/download-banner.webp" alt="تصویر بخش دانلود">
+        <div class="download-shade">
+          <h2>آماده‌ای بازی کنی؟</h2>
+          <p>آخرین نسخه بازی را دریافت کن و اجرا کن!</p>
+          <a class="download disabled" id="downloadButton" href="#" aria-disabled="true">
+            <span aria-hidden="true">⬇</span><span>دانلود بازی</span>
+          </a>
+          <div class="note" id="downloadNote">لینک دانلود هنوز تنظیم نشده است.</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="gallery">
+      <div class="section-head">
+        <h2>گالری تصاویر</h2>
+        <p>چند تصویر دیگر از حال‌وهوای بازی</p>
+      </div>
+      <div class="gallery">
+        <figure><img src="assets/gallery-cat.webp" alt="تصویر گالری شماره یک" loading="lazy"></figure>
+        <figure><img src="assets/gallery-monkey.webp" alt="تصویر گالری شماره دو" loading="lazy"></figure>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head"><h2>چطور بازی را اجرا کنم؟</h2></div>
+      <div class="steps">
+        <div class="step"><b>۱. دانلود</b><small>روی دکمه دانلود بازی بزنید.</small></div>
+        <div class="step"><b>۲. ذخیره فایل</b><small>فایل HTML را در دستگاه خود ذخیره کنید.</small></div>
+        <div class="step"><b>۳. اجرا</b><small>فایل دانلودشده را با مرورگر باز کنید.</small></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">© <span id="year"></span> <span id="footerName">دینو رانر</span> — تمام حقوق محفوظ است.</footer>
+
+  <script>
+    // برای انتشار، فقط USERNAME و REPOSITORY را با اطلاعات مخزن GitHub جایگزین کنید.
+    const GAME = {
+      siteName: "دینو رانر",
+      title: "دینو رانر",
+      description: "به صفحه رسمی بازی دینو رانر خوش آمدید! تصاویر بازی را ببینید و آخرین نسخه را از بخش دانلود دریافت کنید.",
+      version: "1.0.0",
+      downloadUrl: "https://github.com/USERNAME/REPOSITORY/releases/latest/download/%D8%AF%DB%8C%D9%86%D9%88%20%D8%B1%D8%A7%D9%86%D8%B1.html",
+      fileName: "دینو رانر.html"
+    };
+
+    document.getElementById("brandName").textContent = GAME.siteName;
+    document.getElementById("footerName").textContent = GAME.siteName;
+    document.getElementById("gameTitle").textContent = GAME.title;
+    document.getElementById("gameDescription").textContent = GAME.description;
+    document.getElementById("version").textContent = GAME.version;
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    const button = document.getElementById("downloadButton");
+    const note = document.getElementById("downloadNote");
+    if (!GAME.downloadUrl.includes("USERNAME/REPOSITORY")) {
+      button.href = GAME.downloadUrl;
+      button.classList.remove("disabled");
+      button.removeAttribute("aria-disabled");
+      button.setAttribute("download", GAME.fileName);
+      note.textContent = "دانلود مستقیم آخرین نسخه از GitHub Releases";
+    } else {
+      button.addEventListener("click", event => {
+        event.preventDefault();
+        note.textContent = "ابتدا آدرس مخزن GitHub را در تنظیمات فایل index.html وارد کنید.";
+      });
+    }
+  </script>
+</body>
+</html>
